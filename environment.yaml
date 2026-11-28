@@ -1,6 +1,8 @@
-name: ecomap
+name: cse583
 channels:
   - conda-forge
 dependencies:
-  - numpy
-  - pytest
+  - python>=3.10
+  - pip
+  - pip:
+      - -r requirements.txt
