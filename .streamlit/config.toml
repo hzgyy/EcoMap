@@ -1,0 +1,10 @@
+[server]
+address = "127.0.0.1"
+headless = true
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#27804D"
