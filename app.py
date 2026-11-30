@@ -16,6 +16,7 @@ from ecomap.data import (
 from ecomap.filters import filter_observations
 from ecomap.map_view import MAP_HEIGHT, build_map
 from ecomap.preprocessing import outside_bounds
+from ecomap.styles import category_filter_css
 from ecomap.taxonomy import category_color, category_label, ordered_categories
 
 
@@ -66,8 +67,10 @@ def render_app():
     control_key = f"{area_id}:{manifest['dataset_version'] if manifest else 'empty'}"
     categories_available = ordered_categories(observations["category"].unique())
     quality_available = sorted(observations["quality"].unique())
+    st.html(f"<style>{category_filter_css(categories_available)}</style>")
     with st.sidebar:
-        categories = st.multiselect("Categories", categories_available, default=categories_available, format_func=category_label, key=f"categories:{control_key}")
+        with st.container(key="category-filter"):
+            categories = st.multiselect("Categories", categories_available, default=categories_available, format_func=category_label, key=f"categories:{control_key}")
         all_months = st.checkbox("All months", value=True, key=f"all-months:{control_key}")
         month = None
         if not all_months:
