@@ -1,0 +1,112 @@
+.hero-top {
+  left: 6vw;
+  right: 6vw;
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  font-size: clamp(62px, 9vw, 116px);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.065em;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 28%);
+}
+
+.hero h1 span,
+.hero h1 em {
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-style: normal;
+  letter-spacing: inherit;
+}
+
+.hero h1 span {
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+}
+
+.hero h1 em {
+  font-family: var(--sans);
+  font-size: 1.18em;
+  font-weight: 500;
+  line-height: 0.82;
+  letter-spacing: -0.065em;
+  color: #fff;
+}
+
+.hero {
+  background-color: #203229;
+  background-image: linear-gradient(180deg, rgb(12 22 17 / 38%), rgb(12 22 17 / 30%)),
+    url("assets/background-photo.png");
+  background-position: center 46%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.hero .tagline,
+.hero .scroll-cue {
+  color: #fff;
+  text-shadow: 0 1px 14px rgb(0 0 0 / 25%);
+}
+
+.hero .scroll-cue i {
+  background: rgb(255 255 255 / 78%);
+}
+
+.trail-card {
+  background-image: linear-gradient(180deg, rgb(9 17 12 / 18%), rgb(9 17 12 / 54%)), var(--trail-photo);
+  background-position: center;
+  background-size: cover;
+}
+
+.trail-card::before,
+.trail-card::after {
+  display: none;
+}
+
+.trail-art path {
+  stroke: #fff;
+  filter: drop-shadow(0 1px 4px rgb(0 0 0 / 40%));
+}
+
+.trail-art .fine {
+  opacity: 0.65;
+}
+
+.trail-art circle {
+  fill: #fff;
+}
+
+.trail-name {
+  color: #fff;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 55%);
+}
+
+.trail-art,
+.trail-name {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 500px) {
+  .hero-top {
+    top: 26px;
+    font-size: 11px;
+  }
+
+  .hero h1 {
+    font-size: clamp(56px, 12vw, 82px);
+  }
+}

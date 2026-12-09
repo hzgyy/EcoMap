@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f4" />
+    <meta
+      name="description"
+      content="Find a way to get connect with nature. Explore hiking trails around Seattle."
+    />
+    <title>Beyond Hiking — Find your way back to nature</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="hero.css" />
+  </head>
+  <body>
+    <main>
+      <section class="hero" id="home" aria-labelledby="site-title">
+        <div class="hero-top"><span>Seattle</span></div>
+        <div class="hero-copy">
+          <h1 id="site-title"><span>Beyond</span><em>Hiking</em></h1>
+          <p class="tagline">Find a way to get connect with nature.</p>
+        </div>
+        <a class="scroll-cue" href="#trails" aria-label="Scroll to explore trails">
+          <span>SCROLL TO EXPLORE</span>
+          <i aria-hidden="true"></i>
+        </a>
+      </section>
+
+      <section class="trails" id="trails" aria-labelledby="trails-title">
+        <div class="section-heading">
+          <p class="eyebrow">TRAILS AROUND SEATTLE</p>
+          <h2 id="trails-title">Take the <em>scenic way.</em></h2>
+        </div>
+        <div class="trail-grid" id="trail-grid" aria-label="Choose a hiking trail"></div>
+      </section>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>
