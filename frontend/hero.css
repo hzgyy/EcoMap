@@ -49,7 +49,7 @@
 .hero {
   background-color: #203229;
   background-image: linear-gradient(180deg, rgb(12 22 17 / 38%), rgb(12 22 17 / 30%)),
-    url("assets/background-photo.png");
+    url("images/background-photo.png");
   background-position: center 46%;
   background-size: cover;
   background-repeat: no-repeat;
