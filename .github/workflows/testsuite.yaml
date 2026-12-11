@@ -4,7 +4,7 @@ on: [push, pull_request]
 jobs:
   tests:
     env:
-      ENV_NAME: ecomap
+      ENV_NAME: cse583
       PYTHON: ${{ matrix.python-version }}
       OS: ${{ matrix.os }}
     name: Testing
@@ -42,7 +42,7 @@ jobs:
           fi
 
       - name: Install
-        run: pip install .
+        run: python -m pip install -e '.[dev]'
 
       - name: Run Tests
-        run: pytest
+        run: python -m pytest
