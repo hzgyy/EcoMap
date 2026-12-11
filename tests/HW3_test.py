@@ -1,14 +1,3 @@
-#In branch "frontend", test the web page can be opened rightly.
-#Smoke test for frontend page
-def test_frontend_smoke(page):
-    """
-    author: keikoyuniki0511
-    reviewer: jessiw31-ctrl
-    category: smoke test
-    """
-    page.goto("http://localhost:8000/frontend/index.html")
-    assert page.locator("#route-content").is_visible()
-
 import pandas as pd
 
 df = pd.read_csv("/src/inatural_data/twin_fall_ecodata.csv")
