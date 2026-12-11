@@ -42,7 +42,7 @@ jobs:
           fi
 
       - name: Install
-        run: pip install --no-deps .
+        run: pip install .
 
       - name: Run Tests
         run: pytest
