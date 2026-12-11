@@ -10,7 +10,12 @@ from ecomap.map_view import build_map, initial_view
 
 
 def test_smoke_map_can_be_built(clean, config):
-    """Check that the map can be created with normal data."""
+    """
+    Check that the map can be created with normal data.
+    author: hzgyy
+    reviewer: keikoyuniki0511-coder
+    category: smoke test
+    """
     # Create the map.
     area_config = config["areas"][0]
     deck = build_map(clean, area_config=area_config)
@@ -23,7 +28,11 @@ def test_smoke_map_can_be_built(clean, config):
 
 
 def test_one_shot_known_route_and_observation(clean, config):
-    """Check the route and point coordinates for one known example."""
+    """Check the route and point coordinates for one known example.
+    author: hzgyy
+    reviewer: keikoyuniki0511-coder
+    category: one-shot test
+    """
     # Create a map with a short route and one observation.
     route = {
         "type": "LineString",
@@ -54,7 +63,11 @@ def test_one_shot_known_route_and_observation(clean, config):
 
 
 def test_edge_empty_selection_categories(monkeypatch, prepared):
-    """Clearing all categories should show zero observations and keep the map."""
+    """Clearing all categories should show zero observations and keep the map
+    author: hzgyy
+    reviewer: keikoyuniki0511-coder
+    category: edge test
+    """
     # Use temporary test data instead of the real dataset.
     monkeypatch.setenv("ECOMAP_CONFIG", str(prepared[1]))
     monkeypatch.setenv("ECOMAP_DATA_DIR", str(prepared[2]))
@@ -75,7 +88,11 @@ def test_edge_empty_selection_categories(monkeypatch, prepared):
 
 
 def test_pattern_map_zoom(config):
-    """Doubling the longitude range should reduce zoom by one level."""
+    """Doubling the longitude range should reduce zoom by one level.
+    author: hzgyy
+    reviewer: keikoyuniki0511-coder
+    category: pattern test
+    """
     area = config["areas"][0].copy()
 
     # Keep latitude,change the longitude range
