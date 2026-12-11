@@ -11,7 +11,7 @@ def test_frontend_smoke(page):
 
 import pandas as pd
 
-df = pd.read_csv("twin_fall_ecodata.csv")
+df = pd.read_csv("/src/inatural_data/twin_fall_ecodata.csv")
 
 #One-shot test for species record
 def test_species_record():

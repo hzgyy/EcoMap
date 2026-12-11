@@ -1,0 +1,2 @@
+# Runtime dependencies and pytest for local/CI verification.
+-e .[dev]

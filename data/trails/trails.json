@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "source_id": "wallace_falls_20261128",
+      "file": "wallace_falls_obs.csv/observations-823049.csv",
+      "exported_at": "2026-11-28T07:09:59Z",
+      "query": "quality_grade=any&identifications=any&captive=false&swlat=47.86770719829907&swlng=-121.68138595170267&nelat=47.9010258612193&nelng=-121.64512819192531",
+      "bounds": [-121.68138595170267, 47.86770719829907, -121.64512819192531, 47.9010258612193]
+    }
+  ],
+  "areas": [
+    {
+      "area_id": "wallace_falls",
+      "name": "Wallace Falls — study area",
+      "bounds": [-121.68138595170267, 47.86770719829907, -121.64512819192531, 47.9010258612193],
+      "source_ids": ["wallace_falls_20261128"],
+      "trail_geojson": null
+    }
+  ]
+}

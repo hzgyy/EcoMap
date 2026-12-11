@@ -1,6 +1,10 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "ecomap"
-dynamic = ["version"]
+version = "0.1.0"
 authors = [
   {name="Hua Xu", email="huax666@uw.edu"},
   {name="Yiyang Ge", email="yg287@uw.edu"},
@@ -11,12 +15,22 @@ description = "An interactive map for exploring hiking trails and ecosystems in 
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-	"numpy>=1.25",
-    "pandas>=2.1",
-	"pytest"
+    "streamlit>=1.50,<2",
+    "pydeck>=0.9.1,<0.10",
+    "pandas>=2.1,<3",
+    "pyarrow>=14,<24",
 ] 
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
