@@ -5,6 +5,18 @@ The data.py file is located under src/ecomap/.
 The dataset used for testing is in Rattlesnake_Ledge_data.csv,
 located under src/inatural_data/.
 """
+
+import json
+import pandas as pd
+import pytest
+
+from ecomap.data import (
+    load_observations,
+    select_area_observations,
+    route_coordinates,
+    load_trail_geojson,
+)
+
 #Smoke test on load_observations function
 def test_smoke_load_observations():
     """
