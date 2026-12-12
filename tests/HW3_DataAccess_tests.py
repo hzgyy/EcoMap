@@ -19,7 +19,7 @@ def test_smoke_load_observations():
     reviewer: hzgyy
     category: smoke test
     """
-    rattlesnake_data = load_observations("../src/inatural_data/Rattlesnake_Ledge_data.csv")
+    rattlesnake_data = ecomap.data.load_observations("../src/inatural_data/Rattlesnake_Ledge_data.csv")
     assert isinstance(rattlesnake_data, pd.DataFrame)
     assert not rattlesnake_data.empty
 
@@ -36,14 +36,14 @@ def test_one_shot_select_area_observations():
       "lat_max": 47.435,
       "lon_min": -122.778,
       "lon_max": -122.77,}
-    rattlesnake_data = load_observations("../src/inatural_data/Rattlesnake_Ledge_data.csv")
+    rattlesnake_data = ecomap.data.load_observations("../src/inatural_data/Rattlesnake_Ledge_data.csv")
     expected_data = rattlesnake_data[
       rattlesnake_data["latitude"].between(area_bounds["lat_min"], area_bounds["lat_max"])
       & rattlesnake_data["longitude"].between(area_bounds["lon_min"], area_bounds["lon_max"])]
     
     source_links = rattlesnake_data
     area_config = area_bounds
-    selected_data = select_area_observations(rattlesnake_data, source_links, area_config)
+    selected_data = ecomap.data.select_area_observations(rattlesnake_data, source_links, area_config)
     assert selected_data.equals(expected_data)
     assert not selected_data.empty
 
@@ -75,3 +75,4 @@ def test_pattern_load_trail_geojson():
     reviewer: hzgyy
     category: pattern test
     """
+    
