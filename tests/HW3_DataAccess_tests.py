@@ -37,7 +37,7 @@ def test_one_shot_select_area_observations():
     reviewer: hzgyy
     category: one-shot test
     """
-    area_bounds = bounds = {
+    area_bounds = {
       "lat_min": 47.43,
       "lat_max": 47.435,
       "lon_min": -122.778,
@@ -47,13 +47,8 @@ def test_one_shot_select_area_observations():
       rattlesnake_data["latitude"].between(area_bounds["lat_min"], area_bounds["lat_max"])
       & rattlesnake_data["longitude"].between(area_bounds["lon_min"], area_bounds["lon_max"])]
     
-    in_bounds = rattlesnake_data["latitude"].between(area_bounds["lat_min"], area_bounds["lat_max"]) 
-    & rattlesnake_data["longitude"].between(area_bounds["lon_min"], area_bounds["lon_max"])
-    
-    source_links = pd.DataFrame({
-      "source_id": in_bounds.map({True: "selected", False: "other"}),
-      "observation_id": rattlesnake_data["id"],})
-    area_config = {"source_ids": ["selected"]}
+    source_links = load_observations("../src/inatural_data/Rattlesnake_Ledge_data.csv")
+    area_config = area_bounds
     selected_data = select_area_observations(rattlesnake_data, source_links, area_config)
     assert selected_data.equals(expected_data)
     assert not selected_data.empty
