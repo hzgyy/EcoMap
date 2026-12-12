@@ -50,11 +50,23 @@ def test_one_shot_select_area_observations():
 #Edge test on route_coordinates function
 def test_edge_route_coordinates():
     """ 
-    test for out-of-range coordinates and raise of value error
+    test for out-of-range coordinates and the value error it raises
     author: jessiw31-ctrl
     reviewer: hzgyy
     category: edge test
     """  
+    geojson = {
+        "type": "LineString",
+        "coordinates": [
+            [-180, -90],
+            [180.01, 90]
+        ]
+    }
+    with pytest.raises(
+        ValueError,
+        match="Trail positions must use WGS84 longitude/latitude."
+    ):
+        ecomap.data.route_coordinates(geojson)
 
 #Pattern test on load_trail_geojson function
 def test_pattern_load_trail_geojson():
