@@ -218,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local observation exports and generated datasets (fixtures live in tests/).
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/README.md
+.DS_Store
+.DS_Store
