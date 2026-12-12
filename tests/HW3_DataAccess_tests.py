@@ -9,13 +9,7 @@ located under src/inatural_data/.
 import json
 import pandas as pd
 import pytest
-
-from ecomap.data import (
-    load_observations,
-    select_area_observations,
-    route_coordinates,
-    load_trail_geojson,
-)
+import ecomap.data
 
 #Smoke test on load_observations function
 def test_smoke_load_observations():
@@ -47,7 +41,7 @@ def test_one_shot_select_area_observations():
       rattlesnake_data["latitude"].between(area_bounds["lat_min"], area_bounds["lat_max"])
       & rattlesnake_data["longitude"].between(area_bounds["lon_min"], area_bounds["lon_max"])]
     
-    source_links = load_observations("../src/inatural_data/Rattlesnake_Ledge_data.csv")
+    source_links = rattlesnake_data
     area_config = area_bounds
     selected_data = select_area_observations(rattlesnake_data, source_links, area_config)
     assert selected_data.equals(expected_data)
@@ -56,6 +50,7 @@ def test_one_shot_select_area_observations():
 #Edge test on route_coordinates function
 def test_edge_route_coordinates():
     """ 
+    test for out-of-range coordinates and raise of value error
     author: jessiw31-ctrl
     reviewer: hzgyy
     category: edge test
