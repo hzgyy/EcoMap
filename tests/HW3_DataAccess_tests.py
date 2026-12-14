@@ -3,7 +3,7 @@ This file tests the functions in the data.py file, which is used to build the
 data access layer for the website. 
 The data.py file is located under src/ecomap/. 
 The dataset used for testing is in Rattlesnake_Ledge_data.csv,
-located under src/inatural_data/.
+located under data/raw/.
 """
 
 import json
