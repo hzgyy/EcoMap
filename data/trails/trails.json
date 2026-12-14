@@ -1,19 +1,61 @@
 {
   "sources": [
     {
-      "source_id": "wallace_falls_20261128",
-      "file": "wallace_falls_obs.csv/observations-823049.csv",
-      "exported_at": "2026-11-28T07:09:59Z",
-      "query": "quality_grade=any&identifications=any&captive=false&swlat=47.86770719829907&swlng=-121.68138595170267&nelat=47.9010258612193&nelng=-121.64512819192531",
-      "bounds": [-121.68138595170267, 47.86770719829907, -121.64512819192531, 47.9010258612193]
+      "source_id": "wallace_falls_data",
+      "file": "Wallace_Falls_data.csv",
+      "exported_at": null,
+      "query": ""
+    },
+    {
+      "source_id": "mount_si_data",
+      "file": "Mount_Si_data.csv",
+      "exported_at": null,
+      "query": ""
+    },
+    {
+      "source_id": "rattlesnake_ledge_data",
+      "file": "Rattlesnake_Ledge_data.csv",
+      "exported_at": null,
+      "query": ""
+    },
+    {
+      "source_id": "twin_falls_data",
+      "file": "Twin_Falls_data.csv",
+      "exported_at": null,
+      "query": ""
     }
   ],
   "areas": [
     {
       "area_id": "wallace_falls",
       "name": "Wallace Falls — study area",
-      "bounds": [-121.68138595170267, 47.86770719829907, -121.64512819192531, 47.9010258612193],
-      "source_ids": ["wallace_falls_20261128"],
+      "bounds": [-121.6832283626, 47.861175,
+                 -121.6431694444, 47.8794452849],
+      "source_ids": ["wallace_falls_data"],
+      "trail_geojson": null
+    },
+    {
+      "area_id": "mount_si",
+      "name": "Mount Si — study area",
+      "bounds": [-121.7461598031, 47.4858674551,
+                 -121.7167666667, 47.510395204],
+      "source_ids": ["mount_si_data"],
+      "trail_geojson": null
+    },
+    {
+      "area_id": "rattlesnake_ledge",
+      "name": "Rattlesnake Ledge — study area",
+      "bounds": [-121.7700463628, 47.4333833333,
+                 -121.767425, 47.43603],
+      "source_ids": ["rattlesnake_ledge_data"],
+      "trail_geojson": null
+    },
+    {
+      "area_id": "twin_falls",
+      "name": "Twin Falls — study area",
+      "bounds": [-121.705406189, 47.4424583333,
+                 -121.685495, 47.4527626038],
+      "source_ids": ["twin_falls_data"],
       "trail_geojson": null
     }
   ]
