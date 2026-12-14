@@ -19,7 +19,7 @@ def test_smoke_load_observations():
     reviewer: hzgyy
     category: smoke test
     """
-    rattlesnake_data = ecomap.data.load_observations("../src/inatural_data/Rattlesnake_Ledge_data.csv")
+    rattlesnake_data = ecomap.data.load_observations("../data/raw/Rattlesnake_Ledge_data.csv")
     assert isinstance(rattlesnake_data, pd.DataFrame)
     assert not rattlesnake_data.empty
 
@@ -36,7 +36,7 @@ def test_one_shot_select_area_observations():
       "lat_max": 47.435,
       "lon_min": -122.778,
       "lon_max": -122.77,}
-    rattlesnake_data = ecomap.data.load_observations("../src/inatural_data/Rattlesnake_Ledge_data.csv")
+    rattlesnake_data = ecomap.data.load_observations("../data/raw/Rattlesnake_Ledge_data.csv")
     expected_data = rattlesnake_data[
       rattlesnake_data["latitude"].between(area_bounds["lat_min"], area_bounds["lat_max"])
       & rattlesnake_data["longitude"].between(area_bounds["lon_min"], area_bounds["lon_max"])]
