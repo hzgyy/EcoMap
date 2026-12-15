@@ -43,20 +43,19 @@
       "trail_geojson": null
     },
     {
-      "area_id": "rattlesnake_ledge",
-      "name": "Rattlesnake Ledge — study area",
-      "bounds": [-121.7700463628, 47.4333833333,
-                 -121.767425, 47.43603],
-      "source_ids": ["rattlesnake_ledge_data"],
-      "trail_geojson": null
-    },
-    {
-      "area_id": "twin_falls",
-      "name": "Twin Falls — study area",
-      "bounds": [-121.705406189, 47.4424583333,
-                 -121.685495, 47.4527626038],
-      "source_ids": ["twin_falls_data"],
-      "trail_geojson": null
-    }
+  "area_id": "rattlesnake_ledge",
+  "name": "Rattlesnake Ledge — study area",
+  "bounds": [-121.785, 47.430, -121.765, 47.440],
+  "source_ids": ["rattlesnake_ledge_data"],
+  "trail_geojson": null
+  },
+  {
+    "area_id": "twin_falls",
+    "name": "Twin Falls — study area",
+    "bounds": [-121.705406189, 47.4424583333,
+                -121.685495, 47.4527626038],
+    "source_ids": ["twin_falls_data"],
+    "trail_geojson": null
+  }
   ]
 }
