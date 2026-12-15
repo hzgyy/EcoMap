@@ -45,20 +45,29 @@ def initial_view(area_config, trail_geojson=None, *, width=MAP_WIDTH, height=MAP
 
 
 def build_map(df, *, area_config, trail_geojson=None, basemap=True,
-              width=MAP_WIDTH, height=MAP_HEIGHT):
+              width=MAP_WIDTH, height=MAP_HEIGHT, highlighted_category=None):
     # A second guard keeps private/invalid coordinates out of the browser payload.
     visible = df.loc[df["is_mappable"] & ~df["is_sensitive"]]
     data = []
     for row in visible.to_dict("records"):
         data.append({
             "position": [float(row["longitude_num"]), float(row["latitude_num"])],
-            "color": category_color(row["category"]) + [190],
+            "color": (
+                [155, 160, 165, 85]
+                if highlighted_category is not None and row["category"] != highlighted_category
+                else category_color(row["category"]) + [230 if highlighted_category else 190]
+            ),
+            "category_id": row["category"],
+            "observation_id": str(row["observation_id"]),
             "name": row["display_name"],
             "scientific_name": row["scientific_name"] or "Not recorded",
             "date": row["observed_date"].strftime("%Y-%m-%d") if pd.notna(row["observed_date"]) else "Unknown date",
             "category": category_label(row["category"]),
             "quality": row["quality"],
         })
+    if highlighted_category is not None:
+        # Draw the highlighted points last so they remain visible in dense clusters.
+        data.sort(key=lambda point: point["category_id"] == highlighted_category)
     layers = []
     if trail_geojson:
         layers.append(pdk.Layer(

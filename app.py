@@ -5,7 +5,9 @@ import json
 import os
 from pathlib import Path
 
+import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 from ecomap.config import DEFAULT_CONFIG, DEFAULT_PROCESSED, load_config
 from ecomap.data import (
@@ -15,12 +17,35 @@ from ecomap.data import (
 from ecomap.filters import filter_observations
 from ecomap.map_view import MAP_HEIGHT, build_map
 from ecomap.preprocessing import outside_bounds
-from ecomap.styles import category_filter_css
+from ecomap.styles import category_filter_css, category_legend_html
+from ecomap.site import landing_page_html
 from ecomap.taxonomy import category_color, category_label, ordered_categories
 
 
 def render_app():
     st.set_page_config(page_title="EcoMap · Historical observations", page_icon="🌿", layout="wide")
+    selected_trail = st.query_params.get("trail")
+    trail_areas = {
+        "mount-si": "mount_si",
+        "twin-falls": "twin_falls",
+        "rattlesnake": "rattlesnake_ledge",
+        "wallace-falls": "wallace_falls",
+    }
+    if not selected_trail or selected_trail not in trail_areas:
+        st.markdown(
+            """<style>
+            [data-testid="stSidebar"], [data-testid="stHeader"],
+            [data-testid="stToolbar"], #MainMenu, footer {display: none;}
+            .block-container {max-width: none; padding: 0;}
+            </style>""",
+            unsafe_allow_html=True,
+        )
+        components.html(landing_page_html(), height=950, scrolling=True)
+        st.stop()
+
+    if st.button("← All trails"):
+        st.query_params.clear()
+        st.rerun()
     st.title("EcoMap")
     st.write("Explore historical wildlife observations around Seattle hiking study areas.")
     st.caption("Community reports from iNaturalist · Historical observations, not animal counts, population density, or encounter predictions.")
@@ -38,7 +63,14 @@ def render_app():
     areas = {area["area_id"]: area for area in config["areas"]}
     with st.sidebar:
         st.header("Explore observations")
-        area_id = st.selectbox("Trail / Study area", list(areas), format_func=lambda key: areas[key]["name"])
+        area_keys = list(areas)
+        initial_area = trail_areas[selected_trail]
+        area_id = st.selectbox(
+            "Trail / Study area", area_keys,
+            index=area_keys.index(initial_area) if initial_area in areas else 0,
+            format_func=lambda key: areas[key]["name"],
+            key=f"study-area:{selected_trail}",
+        )
     area = areas[area_id]
     report = {}
     observations = empty_observations()
@@ -112,7 +144,44 @@ def render_app():
 
     # Render the map on the first run, independently of the help expander.
     offline = st.session_state.get("offline-basemap", False)
-    st.pydeck_chart(build_map(visible, area_config=area, trail_geojson=trail, basemap=not offline), width="stretch", height=MAP_HEIGHT, key=f"map:{area_id}:bounds-v2")
+    highlight_key = f"highlight:{area_id}"
+    record_key = f"highlight-record:{area_id}"
+    generation_key = f"map-generation:{area_id}"
+    chart_key = f"map:{area_id}:selection:{st.session_state.get(generation_key, 0)}"
+
+    def select_category():
+        selection = st.session_state[chart_key]["selection"]
+        points = selection.get("objects", {}).get("observations", [])
+        # A chart update can emit an empty selection. Keep the last category
+        # until the user explicitly clears it or chooses another point.
+        if points:
+            st.session_state[highlight_key] = points[0].get("category_id")
+            st.session_state[record_key] = str(points[0].get("observation_id"))
+
+    def clear_category():
+        st.session_state[highlight_key] = None
+        st.session_state[record_key] = None
+        st.session_state[generation_key] = st.session_state.get(generation_key, 0) + 1
+
+    highlighted = st.session_state.get(highlight_key)
+    # Clear a selection if its category is no longer available after filtering.
+    if highlighted and highlighted not in set(visible["category"]):
+        highlighted = None
+        st.session_state[highlight_key] = None
+    selected_record = st.session_state.get(record_key)
+    if selected_record and selected_record not in set(visible["observation_id"].astype(str)):
+        selected_record = None
+        st.session_state[record_key] = None
+    st.caption("Click a map point to highlight its category and matching table row.")
+    if highlighted:
+        st.button(f"Clear highlight · {category_label(highlighted)}",
+                  key=f"clear-highlight:{area_id}", on_click=clear_category)
+    st.pydeck_chart(
+        build_map(visible, area_config=area, trail_geojson=trail, basemap=not offline,
+                  highlighted_category=highlighted),
+        width="stretch", height=MAP_HEIGHT, key=chart_key,
+        on_select=select_category, selection_mode="single-object",
+    )
     st.caption("Map © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Report a map issue](https://www.openstreetmap.org/fixthemap)")
     if visible.empty:
         st.info("No observations match the current filters. The map remains centered on the selected study area.")
@@ -120,19 +189,7 @@ def render_app():
         st.caption("Orange line: supplied trail geometry. Observations are still selected by export source, not distance to the trail.")
     else:
         st.caption("View fitted to the export study area. No trail geometry supplied; this area is not the full trail or a trail-distance buffer.")
-    # Interactive category legend: counts follow the current map filters.
-    with st.container(horizontal=True, key="category-legend"):
-        for category in categories_available:
-            category_df = visible.loc[visible["category"] == category]
-            names = category_df["scientific_name"].astype("string").str.strip()
-            unique_names = names[names.ne("")].nunique()
-            red, green, blue = category_color(category)
-            with st.container(horizontal=True, vertical_alignment="center", gap=None):
-                st.html(f'<span style="color:rgb({red},{green},{blue})">●</span>')
-                with st.popover(category_label(category)):
-                    st.metric("Total observations", f"{len(category_df):,}")
-                    st.metric("Unique scientific names", f"{unique_names:,}")
-                    st.caption("Counts reflect current map filters. Scientific names may represent different taxonomic ranks, not only species.")
+    st.html(category_legend_html(categories_available, visible))
 
     st.caption(f"{visible['observed_date'].isna().sum():,} shown with unknown dates · {visible['taxon_key'].isna().sum():,} without taxon IDs (excluded from Taxa).")
     st.caption(f"Excluded from map and table after the category/time/quality filters: {excluded:,} unique records. Invalid/missing coordinates: {(~matched['is_mappable']).sum():,}; obscured/private locations: {matched['is_sensitive'].sum():,}. Reasons may overlap.")
@@ -141,10 +198,23 @@ def render_app():
         st.write("The map loads automatically. If background tiles fail to load, use offline mode to keep the observation and optional trail layers. Filtering and the table work without network access. A WebGL-capable browser is required for the map.")
 
     st.subheader("Observation records")
-    table = visible[["record_url", "display_name", "scientific_name", "observed_date", "category", "quality", "accuracy_m", "public_accuracy_m", "positional_accuracy_m"]].copy()
+    # Keep the selected record at the top so its highlight is immediately visible.
+    table_source = visible.copy()
+    table_source.index = table_source["observation_id"].astype(str)
+    if selected_record:
+        table_source = table_source.loc[
+            [selected_record] + [index for index in table_source.index if index != selected_record]
+        ]
+        st.caption(f"Selected observation · {selected_record} · Shown at the top of the table")
+    table = table_source[["record_url", "display_name", "scientific_name", "observed_date", "category", "quality", "accuracy_m", "public_accuracy_m", "positional_accuracy_m"]].copy()
     table["observed_date"] = table["observed_date"].dt.strftime("%Y-%m-%d").fillna("Unknown date")
     table["scientific_name"] = table["scientific_name"].replace("", "Not recorded")
     table["category"] = table["category"].map(category_label)
+    if selected_record:
+        table = table.style.set_properties(
+            subset=pd.IndexSlice[[selected_record], :],
+            **{"background-color": "#cdebd7", "color": "#153d26", "font-weight": "bold"},
+        )
     st.dataframe(table, width="stretch", hide_index=True, column_config={
         "display_name": "Name", "scientific_name": "Scientific name",
         "observed_date": "Observed on", "category": "Category", "quality": "Quality",
