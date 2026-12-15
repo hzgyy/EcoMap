@@ -4,15 +4,15 @@ EcoMap is a UW CSE 583 project for exploring historical iNaturalist observations
 
 ## Explore
 
-The main branch provides a map with four study areas: Mount Si, Twin Falls, Rattlesnake Ledge, and Wallace Falls. Use the sidebar to choose an area and filter observations by category, month, year, and quality. The map, summary metrics, and records table reflect the active filters.
+The Beyond Hiking landing page introduces four Seattle-area trails with distinct flat landscape illustrations. Select a trail to open its EcoMap study area.
 
-The [integration branch](https://github.com/hzgyy/EcoMap/tree/codex/ecomap-integration) adds the Beyond Hiking landing page with four flat landscape illustrations, links to each study area, map category highlighting, and selection of the matching table row.
+Use the sidebar to filter observations by category, month, year, and quality. Click a map point to highlight its category and move the matching record to the top of the table. Click **Clear highlight** to reset the selection.
 
 Observations are historical reports. Counts do not estimate animal populations, density, or encounter probabilities. Sensitive locations and invalid coordinates are excluded.
 
 ## Run locally
 
-Use Python 3.10 or later. From the repository root, run
+Use Python 3.11 or later. From the repository root, run
 
 ```bash
 python -m venv .venv
@@ -33,6 +33,8 @@ Start Streamlit from the repository root so the local map style and data paths r
 ```text
 app.py                      Streamlit entry point
 src/ecomap/
+  frontend/                 Landing page and illustrations
+  site.py                   Landing page integration
   config.py                 Study-area configuration
   data.py                   Snapshot and source loading
   preprocessing.py          CSV cleaning and snapshot preparation
@@ -50,7 +52,7 @@ tests/                      Automated tests
 design/                     Project design documents
 ```
 
-The integration branch also includes `src/ecomap/frontend/` for the landing page and illustrations, and `src/ecomap/site.py` for embedding its assets.
+The landing page and illustrations live in `src/ecomap/frontend/`. The `src/ecomap/site.py` helper embeds the assets in Streamlit.
 
 ## Data preparation
 
@@ -70,4 +72,4 @@ Generated snapshots and reports are stored in `data/processed/`. The app uses th
 python -m pytest
 ```
 
-The integration branch removes legacy tests that referenced a missing CSV and includes navigation and map tests. The map uses an online basemap by default. If tiles fail to load, use the offline display option in the app.
+Tests cover navigation, data processing, filters, and map rendering. The map uses an online basemap by default. If tiles fail to load, use the offline display option in the app.

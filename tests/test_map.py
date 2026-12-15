@@ -69,3 +69,17 @@ def test_wallace_falls_bounds_fit_with_padding(width, height):
     occupied_width = abs(projected[1][0] - projected[0][0])
     occupied_height = abs(projected[1][1] - projected[0][1])
     assert max(occupied_width / (width - 2 * MAP_PADDING), occupied_height / (height - 2 * MAP_PADDING)) == pytest.approx(1)
+
+
+def test_highlight_category_keeps_selected_color_and_grays_others(clean, config):
+    category = clean.loc[clean["is_mappable"] & ~clean["is_sensitive"], "category"].iloc[0]
+    deck = json.loads(build_map(
+        clean, area_config=config["areas"][0], highlighted_category=category
+    ).to_json())
+    points = deck["layers"][-1]["data"]
+    selected = [point for point in points if point["category_id"] == category]
+    others = [point for point in points if point["category_id"] != category]
+    assert selected and others
+    assert all(point["color"] == category_color(category) + [230] for point in selected)
+    assert all(point["color"] == [155, 160, 165, 85] for point in others)
+    assert points[-1]["category_id"] == category
