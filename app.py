@@ -1,7 +1,6 @@
 """EcoMap's local Streamlit application. Run: python -m streamlit run app.py."""
 
 import calendar
-import html
 import json
 import os
 from pathlib import Path
@@ -121,11 +120,19 @@ def render_app():
         st.caption("Orange line: supplied trail geometry. Observations are still selected by export source, not distance to the trail.")
     else:
         st.caption("View fitted to the export study area. No trail geometry supplied; this area is not the full trail or a trail-distance buffer.")
-    legend = []
-    for category in categories_available:
-        red, green, blue = category_color(category)
-        legend.append(f'<span style="display:inline-block;margin:0 1rem 0.4rem 0"><span style="color:rgb({red},{green},{blue})">●</span> {html.escape(category_label(category))}</span>')
-    st.markdown("".join(legend), unsafe_allow_html=True)
+    # Interactive category legend: counts follow the current map filters.
+    with st.container(horizontal=True, key="category-legend"):
+        for category in categories_available:
+            category_df = visible.loc[visible["category"] == category]
+            names = category_df["scientific_name"].astype("string").str.strip()
+            unique_names = names[names.ne("")].nunique()
+            red, green, blue = category_color(category)
+            with st.container(horizontal=True, vertical_alignment="center", gap=None):
+                st.html(f'<span style="color:rgb({red},{green},{blue})">●</span>')
+                with st.popover(category_label(category)):
+                    st.metric("Total observations", f"{len(category_df):,}")
+                    st.metric("Unique scientific names", f"{unique_names:,}")
+                    st.caption("Counts reflect current map filters. Scientific names may represent different taxonomic ranks, not only species.")
 
     st.caption(f"{visible['observed_date'].isna().sum():,} shown with unknown dates · {visible['taxon_key'].isna().sum():,} without taxon IDs (excluded from Taxa).")
     st.caption(f"Excluded from map and table after the category/time/quality filters: {excluded:,} unique records. Invalid/missing coordinates: {(~matched['is_mappable']).sum():,}; obscured/private locations: {matched['is_sensitive'].sum():,}. Reasons may overlap.")
@@ -134,7 +141,7 @@ def render_app():
         st.write("The map loads automatically. If background tiles fail to load, use offline mode to keep the observation and optional trail layers. Filtering and the table work without network access. A WebGL-capable browser is required for the map.")
 
     st.subheader("Observation records")
-    table = visible[["display_name", "scientific_name", "observed_date", "category", "quality", "accuracy_m", "public_accuracy_m", "positional_accuracy_m", "record_url"]].copy()
+    table = visible[["record_url", "display_name", "scientific_name", "observed_date", "category", "quality", "accuracy_m", "public_accuracy_m", "positional_accuracy_m"]].copy()
     table["observed_date"] = table["observed_date"].dt.strftime("%Y-%m-%d").fillna("Unknown date")
     table["scientific_name"] = table["scientific_name"].replace("", "Not recorded")
     table["category"] = table["category"].map(category_label)
