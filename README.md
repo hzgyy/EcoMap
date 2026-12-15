@@ -1,32 +1,75 @@
 # EcoMap
 
-EcoMap combines a Seattle hiking-trail landing page with an interactive map of historical wildlife observations. The landing page is built from the Beyond Hiking HTML, CSS, and JavaScript and is packaged inside `src/ecomap/frontend/`. Selecting any trail card opens the EcoMap map view in the same Streamlit app.
+EcoMap is a UW CSE 583 project for exploring historical iNaturalist observations around Seattle hiking study areas. It uses Python, Streamlit, PyDeck, pandas, and local Parquet snapshots.
+
+## Explore
+
+The Beyond Hiking landing page introduces four Seattle-area trails with distinct flat landscape illustrations. Select a trail to open its EcoMap study area.
+
+Use the sidebar to filter observations by category, month, year, and quality. Click a map point to highlight its category and move the matching record to the top of the table. Click **Clear highlight** to reset the selection.
+
+Observations are historical reports. Counts do not estimate animal populations, density, or encounter probabilities. Sensitive locations and invalid coordinates are excluded.
 
 ## Run locally
 
-Install the project dependencies and start the Streamlit app from the repository root:
+Use Python 3.10 or later. From the repository root, run
 
-```sh
-python -m pip install -e .
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/prepare_data.py
 python -m streamlit run app.py
 ```
 
-The app opens on the Beyond Hiking landing page. Select Mount Si, Twin Falls, Rattlesnake, or Wallace Falls to open the corresponding EcoMap study area. Use **All trails** to return home.
+Open http://127.0.0.1:8501. Stop the server with Ctrl+C. On Windows, activate the environment with `.venv\Scripts\activate`.
 
-Prepare the observation snapshot before running the app if it is missing or the raw data has changed.
+With Conda, you can also create the environment using `conda env create -f environment.yaml` and activate it with `conda activate cse583`.
 
-```sh
+Start Streamlit from the repository root so the local map style and data paths resolve correctly.
+
+## Project structure
+
+```text
+app.py                      Streamlit entry point
+src/ecomap/
+  frontend/                 Landing page and illustrations
+  site.py                   Landing page integration
+  config.py                 Study-area configuration
+  data.py                   Snapshot and source loading
+  preprocessing.py          CSV cleaning and snapshot preparation
+  filters.py                Observation filters
+  map_view.py               PyDeck map layers and camera
+  taxonomy.py               Category labels and colors
+  styles.py                 Interface styling
+data/
+  raw/                      iNaturalist CSV exports
+  trails/trails.json        Sources, study areas, and bounds
+  processed/                Generated Parquet files and reports
+scripts/prepare_data.py     Data preparation command
+static/osm-style.json       Basemap style
+tests/                      Automated tests
+design/                     Project design documents
+```
+
+The landing page and illustrations live in `src/ecomap/frontend/`. The `src/ecomap/site.py` helper embeds the assets in Streamlit.
+
+## Data preparation
+
+The configuration in `data/trails/trails.json` maps source IDs to CSV files and study areas. Bounds use `[west, south, east, north]`. The repository includes CSV exports for the four areas.
+
+To add or update data, place the CSV in `data/raw/`, update the source and area entries, and run
+
+```bash
 python scripts/prepare_data.py
 ```
 
-## Project layout
+Generated snapshots and reports are stored in `data/processed/`. The app uses the configured sources and excludes private or obscured locations. Missing accuracy values remain unknown.
 
-```text
-app.py                         Streamlit entry point and observation map
-src/ecomap/                    EcoMap data, filtering, map, and page helpers
-src/ecomap/frontend/           Landing page HTML, CSS, JS, and image
-data/trails/trails.json        Observation sources and study-area configuration
-scripts/prepare_data.py        Prepare the local observation data snapshot
+## Tests
+
+```bash
+python -m pytest
 ```
 
-To add observation coverage for another trail, add its source and area to `data/trails/trails.json`, then prepare the data snapshot with `python scripts/prepare_data.py`.
+Tests cover navigation, data processing, filters, and map rendering. The map uses an online basemap by default. If tiles fail to load, use the offline display option in the app.
