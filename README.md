@@ -12,7 +12,7 @@ Observations are historical reports. Counts do not estimate animal populations, 
 
 ## Run locally
 
-Use Python 3.10 or later. From the repository root, run
+Use Python 3.11 or later. From the repository root, run
 
 ```bash
 python -m venv .venv
