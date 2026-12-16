@@ -1,0 +1,83 @@
+{
+  "read_rows": 7344,
+  "unique_observations": 7344,
+  "duplicate_rows": 0,
+  "source_links": 7344,
+  "conflicting_ids": 0,
+  "conflict_rule": "Newest known exported_at wins; known beats unknown. Ties/unknown times: lexicographically smallest source_id, then SHA-256 of the raw row. File traversal and row order do not affect the selected snapshot.",
+  "conflict_winners": {},
+  "valid_dates": 7344,
+  "unknown_dates": 0,
+  "valid_coordinates": 7344,
+  "coordinate_exclusions": {},
+  "privacy_exclusions": 15,
+  "unknown_accuracy": 1434,
+  "final_precise_mappable_rows": 7329,
+  "exclusion_note": "Coordinate and privacy counts may overlap; final count applies their union. Quality/date/category filters are not applied here. Outside-area coordinates are reported, not moved or removed.",
+  "quality_counts": {
+    "research": 4009,
+    "needs_id": 3327,
+    "casual": 8
+  },
+  "category_counts": {
+    "Plantae": 3927,
+    "Fungi": 1839,
+    "Insecta": 457,
+    "Aves": 299,
+    "Mollusca": 279,
+    "Mammalia": 153,
+    "Animalia": 137,
+    "Arachnida": 97,
+    "Protozoa": 69,
+    "Reptilia": 36,
+    "Amphibia": 25,
+    "Unknown": 14,
+    "Actinopterygii": 12
+  },
+  "sources": [
+    {
+      "sha256": "0a86a21e72574b093f22d73b3a54ff8229f83fc6c233f88559ff1760761b9b95",
+      "bytes": 531789,
+      "rows": 1371,
+      "encoding": "utf-8",
+      "source_id": "mount_si_data",
+      "file": "Mount_Si_data.csv",
+      "outside_declared_bounds": 0,
+      "outside_observation_ids": []
+    },
+    {
+      "sha256": "ae581cd83c73b9e48bf76f1d742bcc9c5577cf2fe9355c690cf7b9e9995071a0",
+      "bytes": 678765,
+      "rows": 2161,
+      "encoding": "utf-8",
+      "source_id": "rattlesnake_ledge_data",
+      "file": "Rattlesnake_Ledge_data.csv",
+      "outside_declared_bounds": 0,
+      "outside_observation_ids": []
+    },
+    {
+      "sha256": "75505ef64b715f0312812b29a77800ef26ffdb31b92a5d5ea117587f2b334251",
+      "bytes": 428990,
+      "rows": 1320,
+      "encoding": "utf-8",
+      "source_id": "twin_falls_data",
+      "file": "Twin_Falls_data.csv",
+      "outside_declared_bounds": 0,
+      "outside_observation_ids": []
+    },
+    {
+      "sha256": "8afa753b6ef8400679cb9148924bc18e6ad4549e40e8f27011076862ac4cf43a",
+      "bytes": 998829,
+      "rows": 2492,
+      "encoding": "utf-8",
+      "source_id": "wallace_falls_data",
+      "file": "Wallace_Falls_data.csv",
+      "outside_declared_bounds": 0,
+      "outside_observation_ids": []
+    }
+  ],
+  "missing_sources": [],
+  "unconfigured_csv_files": [
+    "wallace_falls_obs.csv/observations-823049.csv"
+  ]
+}

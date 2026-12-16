@@ -226,3 +226,7 @@ data/processed/*
 !data/processed/README.md
 .DS_Store
 .DS_Store
+!data/processed/observations.parquet
+!data/processed/observation_sources.parquet
+!data/processed/quality_report.json
+!data/processed/manifest.json
