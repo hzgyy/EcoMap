@@ -6,9 +6,10 @@ from datetime import datetime
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG = PROJECT_ROOT / "data/trails/trails.json"
-DEFAULT_RAW = PROJECT_ROOT / "data/raw"
-DEFAULT_PROCESSED = PROJECT_ROOT / "data/processed"
+DATA_ROOT = Path(__file__).resolve().parent / "data"
+DEFAULT_CONFIG = DATA_ROOT / "trails/trails.json"
+DEFAULT_RAW = DATA_ROOT / "raw"
+DEFAULT_PROCESSED = DATA_ROOT / "processed"
 
 
 def validate_bounds(bounds):

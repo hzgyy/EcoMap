@@ -5,7 +5,7 @@ from streamlit.testing.v1 import AppTest
 
 from ecomap.preprocessing import prepare_dataset
 
-APP = Path(__file__).resolve().parents[1] / "app.py"
+APP = Path(__file__).resolve().parents[1] / "src/ecomap/app.py"
 
 
 def start(monkeypatch, config_path, output):

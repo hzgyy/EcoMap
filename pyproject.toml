@@ -36,4 +36,4 @@ where = ["src"]
 ecomap = ["frontend/*.html", "frontend/*.css", "frontend/*.js", "frontend/images/*"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["test"]
