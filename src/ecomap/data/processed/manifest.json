@@ -1,0 +1,129 @@
+{
+  "dataset_version": "46432fc57f289271a5935f097c20435bf7ef085ae27b31d46eb88636dfdd0de3",
+  "processed_at": "2026-12-15T09:51:42.647116+00:00",
+  "parameters": {
+    "schema_version": 1,
+    "conflict_rule": "Newest known exported_at wins; known beats unknown. Ties/unknown times: lexicographically smallest source_id, then SHA-256 of the raw row. File traversal and row order do not affect the selected snapshot."
+  },
+  "inputs": [
+    {
+      "sha256": "0a86a21e72574b093f22d73b3a54ff8229f83fc6c233f88559ff1760761b9b95",
+      "bytes": 531789,
+      "rows": 1371,
+      "encoding": "utf-8",
+      "source_id": "mount_si_data",
+      "file": "Mount_Si_data.csv"
+    },
+    {
+      "sha256": "ae581cd83c73b9e48bf76f1d742bcc9c5577cf2fe9355c690cf7b9e9995071a0",
+      "bytes": 678765,
+      "rows": 2161,
+      "encoding": "utf-8",
+      "source_id": "rattlesnake_ledge_data",
+      "file": "Rattlesnake_Ledge_data.csv"
+    },
+    {
+      "sha256": "75505ef64b715f0312812b29a77800ef26ffdb31b92a5d5ea117587f2b334251",
+      "bytes": 428990,
+      "rows": 1320,
+      "encoding": "utf-8",
+      "source_id": "twin_falls_data",
+      "file": "Twin_Falls_data.csv"
+    },
+    {
+      "sha256": "8afa753b6ef8400679cb9148924bc18e6ad4549e40e8f27011076862ac4cf43a",
+      "bytes": 998829,
+      "rows": 2492,
+      "encoding": "utf-8",
+      "source_id": "wallace_falls_data",
+      "file": "Wallace_Falls_data.csv"
+    }
+  ],
+  "config": {
+    "sources": [
+      {
+        "source_id": "wallace_falls_data",
+        "file": "Wallace_Falls_data.csv",
+        "exported_at": null,
+        "query": ""
+      },
+      {
+        "source_id": "mount_si_data",
+        "file": "Mount_Si_data.csv",
+        "exported_at": null,
+        "query": ""
+      },
+      {
+        "source_id": "rattlesnake_ledge_data",
+        "file": "Rattlesnake_Ledge_data.csv",
+        "exported_at": null,
+        "query": ""
+      },
+      {
+        "source_id": "twin_falls_data",
+        "file": "Twin_Falls_data.csv",
+        "exported_at": null,
+        "query": ""
+      }
+    ],
+    "areas": [
+      {
+        "area_id": "wallace_falls",
+        "name": "Wallace Falls — study area",
+        "bounds": [
+          -121.6832283626,
+          47.861175,
+          -121.6431694444,
+          47.8794452849
+        ],
+        "source_ids": [
+          "wallace_falls_data"
+        ],
+        "trail_geojson": null
+      },
+      {
+        "area_id": "mount_si",
+        "name": "Mount Si — study area",
+        "bounds": [
+          -121.7461598031,
+          47.4858674551,
+          -121.7167666667,
+          47.510395204
+        ],
+        "source_ids": [
+          "mount_si_data"
+        ],
+        "trail_geojson": null
+      },
+      {
+        "area_id": "rattlesnake_ledge",
+        "name": "Rattlesnake Ledge — study area",
+        "bounds": [
+          -121.785,
+          47.43,
+          -121.765,
+          47.44
+        ],
+        "source_ids": [
+          "rattlesnake_ledge_data"
+        ],
+        "trail_geojson": null
+      },
+      {
+        "area_id": "twin_falls",
+        "name": "Twin Falls — study area",
+        "bounds": [
+          -121.705406189,
+          47.4424583333,
+          -121.685495,
+          47.4527626038
+        ],
+        "source_ids": [
+          "twin_falls_data"
+        ],
+        "trail_geojson": null
+      }
+    ]
+  },
+  "missing_sources": []
+}

@@ -225,3 +225,4 @@ data/raw/*
 data/processed/*
 !data/processed/README.md
 .DS_Store
+.DS_Store

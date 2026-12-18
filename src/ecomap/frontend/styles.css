@@ -1,0 +1,452 @@
+:root {
+  color-scheme: light;
+  --ink: #24382f;
+  --muted: #6d7c71;
+  --paper: #f7f8f4;
+  --line: #dce4da;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Manrope", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+.hero, .trails {
+  position: relative;
+  min-height: 100svh;
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #f8faf6 0%, #f0f5ee 62%, #e4ede2 100%);
+  padding: 40px 6vw 180px;
+}
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  opacity: .17;
+  pointer-events: none;
+  background-image: radial-gradient(#708776 0.55px, transparent .55px);
+  background-size: 8px 8px;
+  mask-image: linear-gradient(180deg, black, transparent 75%);
+}
+.hero-top {
+  position: absolute;
+  top: 38px;
+  left: 6vw;
+  right: 6vw;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #708174;
+  font-size: 11px;
+  letter-spacing: .18em;
+  font-weight: 600;
+}
+.brand-mark {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+}
+.brand-mark i {
+  display: block;
+  width: 4px;
+  border-radius: 4px;
+  background: #698c72;
+}
+.brand-mark i:nth-child(1) {
+  height: 7px;
+}
+.brand-mark i:nth-child(2) {
+  height: 12px;
+}
+.brand-mark i:nth-child(3) {
+  height: 16px;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: -2vh;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: .21em;
+  font-weight: 600;
+  color: #829185;
+  margin: 0 0 22px;
+}
+.hero h1 {
+  font-size: clamp(68px, 11vw, 146px);
+  line-height: .86;
+  letter-spacing: -.075em;
+  font-weight: 500;
+  margin: 0;
+  color: #263d32;
+}
+.hero h1 em, .section-heading h2 em {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -.075em;
+}
+.hero h1 em {
+  color: #6b9074;
+}
+.tagline {
+  font-size: clamp(16px, 1.55vw, 20px);
+  color: #6c7c70;
+  letter-spacing: -.02em;
+  margin: 28px 0 0;
+}
+.scroll-cue {
+  position: absolute;
+  z-index: 2;
+  bottom: 129px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  color: #75877a;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: .18em;
+}
+.scroll-cue i {
+  height: 34px;
+  width: 1px;
+  background: #84988a;
+  transform-origin: top;
+  animation: drift 2.2s ease-in-out infinite;
+}
+@keyframes drift {
+  0%, 100% {
+    transform: scaleY(.65);
+    opacity: .55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+.hero-landscape {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: min(34vh, 360px);
+}
+.hero-note {
+  position: absolute;
+  z-index: 1;
+  bottom: 30px;
+  right: 6vw;
+  color: #edf3ec;
+  font-size: 9px;
+  letter-spacing: .2em;
+}
+.trails {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(64px, 9vh, 100px) max(7vw, 24px) 42px;
+  background: #f8f9f6;
+}
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto 48px;
+}
+.section-heading .eyebrow {
+  margin-bottom: 14px;
+}
+.section-heading h2 {
+  font-weight: 500;
+  letter-spacing: -.065em;
+  font-size: clamp(37px, 5.3vw, 70px);
+  line-height: 1.02;
+  margin: 0;
+}
+.section-heading h2 em {
+  color: #75917a;
+}
+.section-note {
+  color: #879389;
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 0 3px 5px 24px;
+}
+.trail-grid {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 19px;
+}
+.trail-card {
+  --tint: #e4eee3;
+  --accent: #88a98d;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(190px, 25vw, 300px);
+  border-radius: 24px;
+  background: var(--tint);
+  text-decoration: none;
+  color: var(--ink);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .5s cubic-bezier(.2, .75, .25, 1), box-shadow .5s;
+  box-shadow: 0 5px 20px #3247350a;
+}
+.trail-card:nth-child(2) {
+  --tint: #e9eee7;
+  --accent: #9bad87;
+}
+.trail-card:nth-child(3) {
+  --tint: #e4edeb;
+  --accent: #7ba8a0;
+}
+.trail-card:nth-child(4) {
+  --tint: #e9eee4;
+  --accent: #9da97e;
+}
+.trail-card::before, .trail-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--accent), transparent 70%);
+  border-radius: 50%;
+  width: 250px;
+  height: 180px;
+  transform: rotate(-24deg);
+  transition: transform .7s, opacity .7s;
+  opacity: .8;
+}
+.trail-card::after {
+  width: 310px;
+  height: 220px;
+  opacity: .44;
+}
+.trail-card:hover, .trail-card:focus-visible {
+  transform: translateY(-9px) scale(1.025);
+  box-shadow: 0 18px 42px #32473518;
+  outline: none;
+}
+.trail-card:hover::before, .trail-card:focus-visible::before {
+  transform: rotate(-9deg) scale(1.2);
+}
+.trail-card:hover::after, .trail-card:focus-visible::after {
+  transform: rotate(-35deg) scale(1.1);
+}
+.trail-art {
+  width: 112px;
+  height: 100px;
+  margin-bottom: 20px;
+  overflow: visible;
+  transform: scale(1);
+  transition: transform .55s cubic-bezier(.2, .75, .25, 1);
+}
+.trail-card:hover .trail-art, .trail-card:focus-visible .trail-art {
+  transform: scale(1.18) rotate(-2deg);
+}
+.trail-art path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.trail-art .fine {
+  stroke-width: 1.5;
+  opacity: .48;
+}
+.trail-art circle {
+  fill: var(--accent);
+  stroke: none;
+}
+.trail-name {
+  font-size: 18px;
+  letter-spacing: -.035em;
+  font-weight: 600;
+  transition: transform .45s cubic-bezier(.2, .75, .25, 1), color .3s;
+}
+.trail-card:hover .trail-name, .trail-card:focus-visible .trail-name {
+  transform: scale(1.13);
+  color: #54765c;
+}
+.section-foot {
+  width: 100%;
+  max-width: 1120px;
+  margin: 36px auto 0;
+  text-align: center;
+  color: #9ba69b;
+  font-size: 9px;
+  letter-spacing: .2em;
+}
+.detail-page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background: linear-gradient(145deg, #f8faf6, #e5eee3);
+}
+.detail-card {
+  width: min(600px, 100%);
+  padding: clamp(32px, 7vw, 68px);
+  border: 1px solid #dce5db;
+  border-radius: 30px;
+  background: #ffffffa6;
+  text-align: center;
+  box-shadow: 0 24px 70px #3247350d;
+}
+.detail-back {
+  display: inline-flex;
+  color: #708575;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 36px;
+}
+.detail-back:hover {
+  color: #34543c;
+}
+.detail-mark {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e0ebdf;
+  color: #78967c;
+  font-size: 25px;
+}
+.detail-card h1 {
+  font-size: clamp(42px, 8vw, 68px);
+  letter-spacing: -.065em;
+  font-weight: 500;
+  margin: 0;
+}
+.detail-card p {
+  font-size: 16px;
+  color: #718074;
+  line-height: 1.7;
+  margin: 18px 0 0;
+}
+.detail-slot {
+  margin-top: 34px;
+  padding: 15px;
+  border: 1px dashed #c8d6c8;
+  border-radius: 14px;
+  color: #95a397;
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+.detail-curve {
+  width: 145px;
+  height: 90px;
+  margin: 16px auto 0;
+}
+.detail-curve path {
+  fill: none;
+  stroke: #87a58b;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width:800px) {
+  .trail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .trail-card {
+    min-height: 215px;
+  }
+  .section-heading {
+    margin-bottom: 32px;
+  }
+}
+@media (max-width:500px) {
+  .hero {
+    padding-bottom: 160px;
+  }
+  .hero-top {
+    top: 26px;
+    font-size: 9px;
+  }
+  .scroll-cue {
+    bottom: 113px;
+  }
+  .hero-landscape {
+    height: 220px;
+  }
+  .hero-note {
+    font-size: 8px;
+    bottom: 18px;
+  }
+  .trails {
+    padding: 64px 20px 30px;
+    min-height: 100svh;
+    justify-content: flex-start;
+  }
+  .section-heading {
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .section-heading h2 {
+    font-size: 42px;
+  }
+  .section-note {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 30px 0 0 12px;
+  }
+  .trail-card {
+    min-height: 185px;
+    border-radius: 20px;
+  }
+  .trail-art {
+    width: 92px;
+    height: 80px;
+    margin-bottom: 16px;
+  }
+  .trail-name {
+    font-size: 16px;
+  }
+  .section-foot {
+    font-size: 8px;
+    margin-top: 26px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scroll-cue i {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: .01ms!important;
+  }
+}

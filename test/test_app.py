@@ -5,13 +5,15 @@ from streamlit.testing.v1 import AppTest
 
 from ecomap.preprocessing import prepare_dataset
 
-APP = Path(__file__).resolve().parents[1] / "app.py"
+APP = Path(__file__).resolve().parents[1] / "src/ecomap/app.py"
 
 
 def start(monkeypatch, config_path, output):
     monkeypatch.setenv("ECOMAP_CONFIG", str(config_path))
     monkeypatch.setenv("ECOMAP_DATA_DIR", str(output))
-    app = AppTest.from_file(str(APP), default_timeout=15).run()
+    app = AppTest.from_file(str(APP), default_timeout=15)
+    app.query_params["trail"] = "wallace-falls"
+    app.run()
     assert not app.exception
     return app
 
