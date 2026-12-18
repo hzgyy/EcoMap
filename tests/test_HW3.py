@@ -35,9 +35,9 @@ def test_missing_data():
     """
     df = pd.read_csv("src/inatural_data/Mount_Si_observations.csv")
 
-    assert df['id'].notna().all()
-    assert df['latitude'].notna().all()
-    assert df['longitude'].notna().all()    
+    result = process_observations(df)
+    
+    assert result.empty
 
 
 
