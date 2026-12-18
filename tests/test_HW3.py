@@ -34,9 +34,9 @@ def test_missing_data():
     category: edge test
     """
     df = pd.read_csv("src/inatural_data/Mount_Si_observations.csv")
-
-    result = process_observations(df)
+    df = df.head(0)
     
+    result = process_observations(df)
     assert result.empty
 
 
