@@ -90,7 +90,8 @@ Ecomap/
 │       │   └── trails/
 │       │       └── trails.json        Sources and study areas
 │       ├── scripts/
-│       │   └── prepare_data.py        Data preparation command
+│       │   └── prepare_data.py
+            └── get_bound.py         Data preparation command
 │       └── static/
 │           └── osm-style.json         Basemap style
 ├── test/                              Automated tests
@@ -124,3 +125,6 @@ Ecomap/
 ```bash
 python -m pytest
 ```
+## AI Use Disclosure
+
+This codebase was primarily (80%) generated using ChatGPT and Claude. We reviewed and learnt the AI-generated code to understand its functionality, verify its correctness, and make modifications to meet our project requirements.
