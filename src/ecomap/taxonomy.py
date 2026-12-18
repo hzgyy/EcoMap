@@ -22,15 +22,18 @@ FALLBACK_COLORS = ((65, 145, 170), (180, 95, 160), (170, 130, 65), (95, 145, 95)
 
 
 def category_key(value):
+    """Normalize a raw taxon category, using Unknown for blank values."""
     value = str(value).strip()
     return "Unknown" if not value or value.lower() == "unknown" else value
 
 
 def category_label(key):
+    """Return the display label for a category key."""
     return TAXONOMY.get(key, (key, None))[0]
 
 
 def category_color(key):
+    """Return an RGB color, with a stable fallback for new categories."""
     if key in TAXONOMY:
         return list(TAXONOMY[key][1])
     index = int(sha256(key.encode()).hexdigest()[:8], 16) % len(FALLBACK_COLORS)
@@ -38,5 +41,6 @@ def category_color(key):
 
 
 def ordered_categories(values):
+    """Sort unique categories in display order."""
     order = {key: index for index, key in enumerate(TAXONOMY)}
     return sorted(set(values), key=lambda key: (order.get(key, len(order)), key))

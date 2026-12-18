@@ -12,14 +12,17 @@ from .preprocessing import REQUIRED_COLUMNS, clean_observations
 
 
 def empty_observations():
+    """Return an empty frame with the derived observation columns."""
     return clean_observations(pd.DataFrame(columns=sorted(REQUIRED_COLUMNS), dtype="string"))
 
 
 def load_study_areas(path):
+    """Return the study areas from a validated configuration."""
     return load_config(path)["areas"]
 
 
 def load_manifest(directory):
+    """Read the snapshot manifest, or return None if no snapshot exists."""
     directory = Path(directory)
     if (directory / ".preparing").exists():
         raise ValueError("Data preparation is in progress. Retry when it completes.")
@@ -39,14 +42,17 @@ def _read_parquet(path, dataset_version):
 
 
 def load_observations(path, dataset_version):
+    """Load a copy of the observations for the given dataset version."""
     return _read_parquet(str(Path(path).resolve()), dataset_version).copy()
 
 
 def load_source_links(path, dataset_version):
+    """Load a copy of the links between observations and source files."""
     return _read_parquet(str(Path(path).resolve()), dataset_version).copy()
 
 
 def select_area_observations(observations, source_links, area_config):
+    """Select observations linked to the area's configured sources."""
     ids = source_links.loc[source_links["source_id"].isin(area_config["source_ids"]), "observation_id"]
     return observations.loc[observations["observation_id"].isin(ids)].copy()
 
@@ -84,6 +90,7 @@ def route_coordinates(geojson):
 
 
 def load_trail_geojson(area_config, config_path):
+    """Load and validate the optional route relative to the config file."""
     relative = area_config.get("trail_geojson")
     if not relative:
         return None

@@ -16,12 +16,14 @@ MAP_PADDING = 32
 
 
 def area_polygon(area_config):
+    """Return a closed longitude/latitude ring for the study bounds."""
     west, south, east, north = area_config["bounds"]
     return [[west, south], [east, south], [east, north], [west, north], [west, south]]
 
 
 def initial_view(area_config, trail_geojson=None, *, width=MAP_WIDTH, height=MAP_HEIGHT):
     # Never fit to the filtered observation subset, including when it is empty.
+    """Fit the study bounds and optional route into the padded map viewport."""
     points = area_polygon(area_config)
     if trail_geojson:
         points += route_coordinates(trail_geojson)
@@ -30,6 +32,7 @@ def initial_view(area_config, trail_geojson=None, *, width=MAP_WIDTH, height=MAP
     # Fit in Web Mercator screen space, including latitude distortion. Deck.gl
     # uses a 512-pixel world at zoom 0; keep padding on all four sides.
     def mercator_y(latitude):
+        """Convert latitude to normalized Web Mercator height."""
         latitude = max(-85.051129, min(85.051129, latitude))
         return math.asinh(math.tan(math.radians(latitude))) / (2 * math.pi)
 
@@ -47,6 +50,7 @@ def initial_view(area_config, trail_geojson=None, *, width=MAP_WIDTH, height=MAP
 def build_map(df, *, area_config, trail_geojson=None, basemap=True,
               width=MAP_WIDTH, height=MAP_HEIGHT, highlighted_category=None):
     # A second guard keeps private/invalid coordinates out of the browser payload.
+    """Build a PyDeck map from public, valid observations and an optional route."""
     visible = df.loc[df["is_mappable"] & ~df["is_sensitive"]]
     data = []
     for row in visible.to_dict("records"):

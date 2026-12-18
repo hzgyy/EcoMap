@@ -23,6 +23,7 @@ from ecomap.taxonomy import category_color, category_label, ordered_categories
 
 
 def render_app():
+    """Render the landing page or the selected trail's interactive study area."""
     st.set_page_config(page_title="EcoMap · Historical observations", page_icon="🌿", layout="wide")
     selected_trail = st.query_params.get("trail")
     trail_areas = {
@@ -150,6 +151,7 @@ def render_app():
     chart_key = f"map:{area_id}:selection:{st.session_state.get(generation_key, 0)}"
 
     def select_category():
+        """Remember the category and record selected on the map."""
         selection = st.session_state[chart_key]["selection"]
         points = selection.get("objects", {}).get("observations", [])
         # A chart update can emit an empty selection. Keep the last category
@@ -159,6 +161,7 @@ def render_app():
             st.session_state[record_key] = str(points[0].get("observation_id"))
 
     def clear_category():
+        """Clear the highlight and reset the map selection state."""
         st.session_state[highlight_key] = None
         st.session_state[record_key] = None
         st.session_state[generation_key] = st.session_state.get(generation_key, 0) + 1
