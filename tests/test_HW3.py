@@ -1,5 +1,6 @@
 # HW3 
 import pandas as pd
+from ecomap.filters import filter_observations
 
 def test_wildlife_data():
     """
@@ -27,18 +28,22 @@ def test_wildlife_match():
 
 
 
-def test_missing_data():
+def test_empty_dataset(clean):
     """
     author: WenjunD5
     reviewer: keikoyuniki0511-coder
     category: edge test
     """
-    df = pd.read_csv("src/inatural_data/Mount_Si_observations.csv")
-    df = df.head(0)
-    
-    result = process_observations(df)
+    df = clean.head(0).copy()
+    result = filter_observations(
+        df,
+        categories=list(clean["category"].unique()),
+        quality_grades=["research", "needs_id"],
+        month=None,
+        year_range=None
+    )
     assert result.empty
-
+    
 
 
 def test_range():
