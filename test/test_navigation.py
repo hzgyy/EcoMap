@@ -4,7 +4,7 @@ from streamlit.testing.v1 import AppTest
 
 from ecomap.site import landing_page_html
 
-APP = Path(__file__).resolve().parents[1] / "app.py"
+APP = Path(__file__).resolve().parents[1] / "src/ecomap/app.py"
 
 
 def test_home_renders_landing_page():

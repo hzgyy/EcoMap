@@ -73,8 +73,9 @@ def test_edge_empty_selection_categories(monkeypatch, prepared):
     monkeypatch.setenv("ECOMAP_DATA_DIR", str(prepared[2]))
 
     # Start the app.
-    app_path = Path(__file__).resolve().parent.parent / "app.py"
+    app_path = Path(__file__).resolve().parents[2] / "src/ecomap/app.py"
     app = AppTest.from_file(str(app_path), default_timeout=15)
+    app.query_params["trail"] = "wallace-falls"
     app.run()
     assert len(app.exception) == 0, "The app should start without errors."
 

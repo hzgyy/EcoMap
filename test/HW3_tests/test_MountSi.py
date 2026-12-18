@@ -1,5 +1,9 @@
 # HW3 
+from pathlib import Path
+
 import pandas as pd
+
+DATA = Path(__file__).resolve().parents[2] / "src/ecomap/data/raw/Mount_Si_data.csv"
 
 def test_wildlife_data():
     """
@@ -7,7 +11,7 @@ def test_wildlife_data():
     reviewer: jessiw31-ctrl
     category: smoke test
     """
-    df = pd.read_csv("data/raw/Mount_Si_observations.csv")
+    df = pd.read_csv(DATA)
 
     assert not df.empty
 
@@ -19,7 +23,7 @@ def test_wildlife_match():
     reviewer: hzgyy
     category: one-shot test
     """
-    df = pd.read_csv("data/raw/Mount_Si_observations.csv")
+    df = pd.read_csv(DATA)
     result = df[df['id'] == 335286881] 
 
     assert len(result) == 1
@@ -33,7 +37,7 @@ def test_missing_data():
     reviewer: keikoyuniki0511-coder
     category: edge test
     """
-    df = pd.read_csv("data/raw/Mount_Si_observations.csv")
+    df = pd.read_csv(DATA)
 
     assert df['id'].notna().all()
     assert df['latitude'].notna().all()
@@ -47,7 +51,7 @@ def test_range():
     reviewer: keikoyuniki0511-coder
     category: pattern test
     """
-    df = pd.read_csv("data/raw/Mount_Si_observations.csv")
+    df = pd.read_csv(DATA)
 
     assert df['latitude'].between(-90, 90).all()
     assert df['longitude'].between(-180, 180).all()
