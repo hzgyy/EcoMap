@@ -37,6 +37,7 @@ CONFLICT_RULE = (
 
 
 def _digest(value):
+    """Hash a JSON value using a stable serialization."""
     encoded = json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
     return hashlib.sha256(encoded).hexdigest()
 
@@ -123,12 +124,14 @@ def clean_observations(raw):
 
 
 def outside_bounds(df, bounds):
+    """Identify mappable observations outside the supplied study bounds."""
     west, south, east, north = bounds
     inside = df["longitude_num"].between(west, east) & df["latitude_num"].between(south, north)
     return df["is_mappable"] & ~inside.fillna(False)
 
 
 def _counts(series):
+    """Convert value counts to JSON-friendly keys and integers."""
     return {str(key): int(value) for key, value in series.value_counts().items()}
 
 

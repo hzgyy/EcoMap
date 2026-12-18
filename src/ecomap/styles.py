@@ -4,6 +4,7 @@ from ecomap.taxonomy import category_color, category_label
 
 
 def category_filter_css(categories):
+    """Build scoped filter styles using the shared category colors."""
     rules = []
     for category in categories:
         rgb = category_color(category)
