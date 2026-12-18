@@ -60,50 +60,62 @@ Observations are historical reports. Counts do not represent animal populations,
 
 ## Project structure
 
-## Project structure
-
 ```text
-src/
-└── ecomap/
-    ├── __init__.py
-    ├── app.py                  Streamlit entry point
-    ├── config.py               Configuration loading and validation
-    ├── site.py                 Landing page integration
-    ├── map_view.py             PyDeck map layers and visualization
-    ├── data.py                 Data access and snapshot loading
-    ├── preprocessing.py        CSV cleaning and preparation
-    ├── filters.py              Observation filtering
-    ├── taxonomy.py             Category labels and colors
-    ├── styles.py               Interface styling
-    ├── frontend/               Homepage HTML, CSS, JS, and illustrations
-    ├── data/
-    │   ├── raw/                iNaturalist CSV exports
-    │   ├── trails/
-    │   │   └── trails.json     Sources and study areas
-    │   └── processed/          Generated snapshots and reports
-    ├── scripts/
-    │   └── prepare_data.py     Data preparation command
-    └── static/
-        └── osm-style.json      Basemap style
+Ecomap/
+├── .devcontainer/                     Development container configuration
+├── .github/                           GitHub configuration and workflows
+├── .streamlit/                        Streamlit configuration
+├── design/                            Project design and documentation
+│   ├── CSE583 Final Presentation.pptx
+│   ├── CSE583 Final Presentation.pptx.pdf
+│   ├── CSE583 Tech Review.pdf
+│   ├── use_cases.md                   Project use cases
+│   └── user_stories.md                User stories and requirements
+├── src/
+│   └── ecomap/
+│       ├── __init__.py                Package initialization
+│       ├── app.py                     Streamlit entry point
+│       ├── config.py                  Configuration loading and validation
+│       ├── data.py                    Data access and snapshot loading
+│       ├── filters.py                 Observation filtering
+│       ├── map_view.py                PyDeck map layers and visualization
+│       ├── preprocessing.py          CSV cleaning and preparation
+│       ├── site.py                    Landing page integration
+│       ├── styles.py                  Interface styling
+│       ├── taxonomy.py                Category labels and colors
+│       ├── frontend/                  Homepage HTML, CSS, JS, and illustrations
+│       ├── data/
+│       │   ├── raw/                   iNaturalist CSV exports
+│       │   ├── processed/             Generated snapshots and reports
+│       │   └── trails/
+│       │       └── trails.json        Sources and study areas
+│       ├── scripts/
+│       │   └── prepare_data.py        Data preparation command
+│       └── static/
+│           └── osm-style.json         Basemap style
+├── test/                              Automated tests
+│   ├── HW3_tests/
+│   │   ├── test_DataAccess.py
+│   │   ├── test_MapView.py
+│   │   ├── test_MountSi.py
+│   │   └── test_TwinFall.py
+│   ├── conftest.py                    Shared test configuration
+│   ├── test_app.py                    Application tests
+│   ├── test_filters.py                Observation filtering tests
+│   ├── test_map.py                    Map visualization tests
+│   ├── test_my_module.py              Module tests
+│   ├── test_navigation.py             Navigation tests
+│   └── test_preprocessing.py          Data preprocessing tests
+├── .gitignore                         Git exclusion rules
+├── environment.yaml                   Conda environment configuration
+├── LICENSE                            Project license
+├── pyproject.toml                     Python package configuration
+├── README.md                          Project documentation
+└── requirements.txt                   Project dependencies
+```
 
-test/                           Automated tests
-├── HW3_tests/                  Homework 3 tests
-├── conftest.py                 Shared test configuration
-├── test_app.py                 Application tests
-├── test_filters.py             Observation filtering tests
-├── test_map.py                 Map visualization tests
-├── test_my_module.py           Module tests
-├── test_navigation.py          Navigation tests
-└── test_preprocessing.py       Data preprocessing tests
 
-design/                         Project design documents
-.github/                        GitHub configuration and workflows
-.streamlit/                     Streamlit configuration
-environment.yaml                Conda environment configuration
-pyproject.toml                  Python package configuration
-requirements.txt                Project dependencies
-README.md                       Project documentation
-LICENSE                         Project license
+
 ```
 
 
