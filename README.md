@@ -60,25 +60,52 @@ Observations are historical reports. Counts do not represent animal populations,
 
 ## Project structure
 
+## Project structure
+
 ```text
-app.py                    Streamlit entry point
-src/ecomap/
-  frontend/               Homepage HTML, CSS, JavaScript, and illustrations
-  site.py                 Landing page integration
-  map_view.py             PyDeck map layers
-  data.py                 Snapshot loading
-  preprocessing.py        CSV cleaning and preparation
-  filters.py              Observation filters
-  taxonomy.py             Category labels and colors
-  styles.py               Interface styling
-data/raw/                 iNaturalist CSV exports
-data/trails/trails.json   Sources and study areas
-data/processed/           Generated snapshots and reports
-scripts/prepare_data.py   Data preparation command
-static/osm-style.json     Basemap style
-tests/                    Automated tests
-design/                   Design documents
+src/
+└── ecomap/
+    ├── __init__.py
+    ├── app.py                  Streamlit entry point
+    ├── config.py               Configuration loading and validation
+    ├── site.py                 Landing page integration
+    ├── map_view.py             PyDeck map layers and visualization
+    ├── data.py                 Data access and snapshot loading
+    ├── preprocessing.py        CSV cleaning and preparation
+    ├── filters.py              Observation filtering
+    ├── taxonomy.py             Category labels and colors
+    ├── styles.py               Interface styling
+    ├── frontend/               Homepage HTML, CSS, JS, and illustrations
+    ├── data/
+    │   ├── raw/                iNaturalist CSV exports
+    │   ├── trails/
+    │   │   └── trails.json     Sources and study areas
+    │   └── processed/          Generated snapshots and reports
+    ├── scripts/
+    │   └── prepare_data.py     Data preparation command
+    └── static/
+        └── osm-style.json      Basemap style
+
+test/                           Automated tests
+├── HW3_tests/                  Homework 3 tests
+├── conftest.py                 Shared test configuration
+├── test_app.py                 Application tests
+├── test_filters.py             Observation filtering tests
+├── test_map.py                 Map visualization tests
+├── test_my_module.py           Module tests
+├── test_navigation.py          Navigation tests
+└── test_preprocessing.py       Data preprocessing tests
+
+design/                         Project design documents
+.github/                        GitHub configuration and workflows
+.streamlit/                     Streamlit configuration
+environment.yaml                Conda environment configuration
+pyproject.toml                  Python package configuration
+requirements.txt                Project dependencies
+README.md                       Project documentation
+LICENSE                         Project license
 ```
+
 
 ## Run tests
 
