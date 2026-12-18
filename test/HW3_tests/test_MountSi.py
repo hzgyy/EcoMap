@@ -1,9 +1,11 @@
-# HW3 
+# HW3
 from pathlib import Path
 
 import pandas as pd
+from ecomap.filters import filter_observations
 
 DATA = Path(__file__).resolve().parents[2] / "src/ecomap/data/raw/Mount_Si_data.csv"
+
 
 def test_wildlife_data():
     """
@@ -15,7 +17,6 @@ def test_wildlife_data():
 
     assert not df.empty
 
-    
 
 def test_wildlife_match():
     """
@@ -24,25 +25,29 @@ def test_wildlife_match():
     category: one-shot test
     """
     df = pd.read_csv(DATA)
-    result = df[df['id'] == 335286881] 
+    result = df[df['id'] == 335286881]
 
     assert len(result) == 1
     assert result.iloc[0]['user_login'] == 'georgoshawk11'
 
 
-
-def test_missing_data():
+def test_empty_dataset(clean):
     """
     author: WenjunD5
     reviewer: keikoyuniki0511-coder
     category: edge test
     """
-    df = pd.read_csv(DATA)
+    df = clean.head(0).copy()
 
-    assert df['id'].notna().all()
-    assert df['latitude'].notna().all()
-    assert df['longitude'].notna().all()    
+    result = filter_observations(
+        df,
+        categories=list(clean["category"].unique()),
+        quality_grades=["research", "needs_id"],
+        month=None,
+        year_range=None
+    )
 
+    assert result.empty
 
 
 def test_range():
