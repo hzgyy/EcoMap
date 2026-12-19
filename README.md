@@ -127,4 +127,4 @@ python -m pytest
 ```
 ## AI Use Disclosure
 
-This codebase was primarily (80%) generated using ChatGPT and Claude. We reviewed and learnt the AI-generated code to understand its functionality, verify its correctness, and make modifications to meet our project requirements.
+This general framework codebase was initially developed with assistance from ChatGPT and Claude. These tools were used to help generate the interactive application-layer structure and initial prototypes of the primary function files. We then reviewed and evaluated the AI-assisted code to develop an understanding of its underlying architecture and functionality, verify its correctness, and make necessary modifications to ensure it aligned with our project requirements.
