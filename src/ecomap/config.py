@@ -13,6 +13,7 @@ DEFAULT_PROCESSED = DATA_ROOT / "processed"
 
 
 def validate_bounds(bounds):
+    """Check that bounds are ordered WGS84 coordinates."""
     if not isinstance(bounds, list) or len(bounds) != 4:
         raise ValueError("bounds must be [west, south, east, north].")
     if any(not isinstance(x, (int, float)) or not math.isfinite(x) for x in bounds):
@@ -36,6 +37,7 @@ def export_timestamp(value):
 
 
 def validate_config(config):
+    """Validate source definitions and references from study areas."""
     if not isinstance(config, dict):
         raise ValueError("Configuration must be a JSON object with sources and areas.")
     for group, key in (("sources", "source_id"), ("areas", "area_id")):
@@ -68,5 +70,6 @@ def validate_config(config):
 
 
 def load_config(path=DEFAULT_CONFIG):
+    """Read and validate the study area configuration from JSON."""
     with Path(path).open(encoding="utf-8") as handle:
         return validate_config(json.load(handle))
